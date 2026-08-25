@@ -8,7 +8,6 @@ import {
   Trash2, 
   Edit3, 
   Plus, 
-  Sparkles, 
   AlertCircle,
   FileText
 } from 'lucide-react';
@@ -149,8 +148,8 @@ export default function JournalPage() {
       return (
         <div className="p-6 rounded-3xl bg-gradient-to-tr from-indigo-50 to-purple-50 border border-indigo-100/50 space-y-4 shadow-sm animate-in fade-in duration-300">
           <div className="flex items-center gap-2 text-indigo-700 font-extrabold text-sm">
-            <Sparkles className="w-4.5 h-4.5 text-indigo-500 animate-pulse" />
-            AI Reflection Assistant
+            <BookOpen className="w-4.5 h-4.5 text-indigo-500" />
+            Reflection Summary
           </div>
           
           <div className="space-y-2">

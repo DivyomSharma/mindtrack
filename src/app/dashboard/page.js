@@ -7,7 +7,7 @@ import {
   ClipboardCheck, 
   BookOpen, 
   Heart, 
-  Sparkles, 
+  Compass, 
   ArrowRight,
   Smile,
   AlertCircle,
@@ -241,11 +241,11 @@ export default async function DashboardPage() {
               className="flex items-center gap-4 p-4 rounded-2xl border border-slate-100 hover:bg-amber-50/20 hover:border-amber-200/50 hover:shadow-md hover:shadow-amber-50/10 transition-all duration-300 group"
             >
               <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-105 transition-all">
-                <Sparkles className="w-5.5 h-5.5" />
+                <Compass className="w-5.5 h-5.5" />
               </div>
               <div className="text-left">
-                <p className="text-sm font-bold text-slate-700">Recommendations</p>
-                <p className="text-[11px] text-slate-400 mt-0.5">See personalized student advice</p>
+                <p className="text-sm font-bold text-slate-700">Suggested Plan</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">See suggested wellness exercises</p>
               </div>
             </Link>
 
@@ -257,8 +257,8 @@ export default async function DashboardPage() {
           <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
           <div className="space-y-4">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-indigo-300 flex items-center gap-2">
-              <Sparkles className="w-4.5 h-4.5" />
-              Reflective Tip
+              <Heart className="w-4.5 h-4.5 text-rose-400 shrink-0 animate-pulse" />
+              Daily Focus
             </h2>
             <p className="text-sm text-slate-200 leading-relaxed font-medium">
               &quot;One small positive thought in the morning can change your whole day.&quot; Remind yourself that assignments and exams are tasks, not metrics of your value.

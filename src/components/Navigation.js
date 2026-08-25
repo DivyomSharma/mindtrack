@@ -8,7 +8,7 @@ import {
   ClipboardCheck, 
   BookOpen, 
   Heart, 
-  Sparkles, 
+  Compass, 
   User, 
   LogOut, 
   Menu, 
@@ -20,7 +20,7 @@ const navItems = [
   { name: 'Assessments', href: '/assessments', icon: ClipboardCheck },
   { name: 'Journal', href: '/journal', icon: BookOpen },
   { name: 'Exercises', href: '/exercises', icon: Heart },
-  { name: 'Recommendations', href: '/recommendations', icon: Sparkles },
+  { name: 'Suggested', href: '/recommendations', icon: Compass },
   { name: 'Profile', href: '/profile', icon: User },
 ];
 

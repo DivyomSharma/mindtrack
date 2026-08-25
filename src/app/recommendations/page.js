@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { 
-  Sparkles, 
+  Compass, 
   ArrowRight, 
   RefreshCw,
   HelpCircle,
@@ -134,7 +134,7 @@ export default function RecommendationsPage() {
                     
                     {/* Explain Reason */}
                     <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50/50 border border-indigo-100/20 text-indigo-700 text-xs font-bold">
-                      <Sparkles className="w-3.5 h-3.5 shrink-0 text-indigo-500" />
+                      <Compass className="w-3.5 h-3.5 shrink-0 text-indigo-500" />
                       <span>{rec.reason}</span>
                     </div>
                   </div>
