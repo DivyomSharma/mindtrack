@@ -1,0 +1,86 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            Int                  @id @default(autoincrement())
+  name          String
+  email         String               @unique
+  passwordHash  String
+  age           Int
+  course        String
+  college       String
+  year          String
+  createdAt     DateTime             @default(now())
+  assessments   Assessment[]
+  journals      JournalEntry[]
+  completions   ExerciseCompletion[]
+  recommendations Recommendation[]
+}
+
+model Assessment {
+  id             Int                  @id @default(autoincrement())
+  userId         Int
+  user           User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assessmentType String               // PHQ-9, GAD-7, WHO-5
+  score          Int
+  category       String
+  completedAt    DateTime             @default(now())
+  responses      AssessmentResponse[]
+}
+
+model AssessmentResponse {
+  id           Int        @id @default(autoincrement())
+  assessmentId Int
+  assessment   Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  questionId   String
+  response     Int
+}
+
+model JournalEntry {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mood       String
+  content    String
+  aiAnalysis String?  // JSON string containing sentiment, stress, etc.
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Exercise {
+  id           Int                  @id @default(autoincrement())
+  title        String
+  category     String               // Breathing, Mindfulness, Study & Stress, Lifestyle
+  description  String
+  duration     Int                  // in minutes
+  difficulty   String               // Beginner, Intermediate, etc.
+  instructions String               // newline-separated or JSON list
+  completions  ExerciseCompletion[]
+  recommendations Recommendation[]
+}
+
+model ExerciseCompletion {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId  Int
+  exercise    Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  completedAt DateTime @default(now())
+}
+
+model Recommendation {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId Int
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  reason     String
+  score      Float
+  createdAt  DateTime @default(now())
+}
